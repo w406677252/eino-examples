@@ -62,18 +62,18 @@ func main() {
 	}
 	callbacks2.AppendGlobalHandlers(handlers...)
 
-	deepSeekModel, err := deepseek.NewChatModel(ctx, &deepseek.ChatModelConfig{
-		Model:   os.Getenv("DEEPSEEK_MODEL_NAME"),
-		APIKey:  os.Getenv("DEEPSEEK_API_KEY"),
-		BaseURL: os.Getenv("DEEPSEEK_BASE_URL"),
-	})
-	if err != nil {
-		log.Fatalf("new DeepSeek model failed: %v", err)
-	}
+	// deepSeekModel, err := deepseek.NewChatModel(ctx, &deepseek.ChatModelConfig{
+	// 	Model:   os.Getenv("DEEPSEEK_MODEL_NAME"),
+	// 	APIKey:  os.Getenv("DEEPSEEK_API_KEY"),
+	// 	BaseURL: os.Getenv("DEEPSEEK_BASE_URL"),
+	// })
+	// if err != nil {
+	// 	log.Fatalf("new DeepSeek model failed: %v", err)
+	// }
 
 	arkModel, err := ark.NewChatModel(ctx, &ark.ChatModelConfig{
-		APIKey: os.Getenv("ARK_API_KEY"),
-		Model:  os.Getenv("ARK_MODEL_NAME"),
+		APIKey: "8d60f291-83df-42fd-9e45-ff4128284a3c",
+		Model:  "doubao-1-5-pro-32k-250115",
 	})
 	if err != nil {
 		log.Fatalf("new Ark model failed: %v", err)
@@ -88,12 +88,12 @@ func main() {
 	config := &Config{
 		// planner 在调试时大部分场景不需要真的去生成，可以用 mock 输出替代
 		PlannerModel: &debug.ChatModelDebugDecorator{
-			Model: deepSeekModel,
+			Model: arkModel,
 		},
 		ExecutorModel: arkModel,
 		ToolsConfig:   compose.ToolsNodeConfig{Tools: toolsConfig},
 		ReviserModel: &debug.ChatModelDebugDecorator{
-			Model: deepSeekModel,
+			Model: arkModel,
 		},
 	}
 

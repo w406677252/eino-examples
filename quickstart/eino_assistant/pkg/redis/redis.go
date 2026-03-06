@@ -19,6 +19,7 @@ package redis
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 	"sync"
 
@@ -41,8 +42,8 @@ func Init() error {
 	var err error
 	initOnce.Do(func() {
 		err = InitRedisIndex(context.Background(), &Config{
-			RedisAddr: "localhost:6379",
-			Dimension: 4096,
+			RedisAddr: os.Getenv("REDIS_ADDR"),
+			Dimension: 2048,
 		})
 	})
 	return err

@@ -34,8 +34,10 @@ import (
 func newRetriever(ctx context.Context) (rtr retriever.Retriever, err error) {
 	// TODO Modify component configuration here.
 	redisAddr := os.Getenv("REDIS_ADDR")
+	password := os.Getenv("REDIS_PASSWORD")
 	redisClient := redisCli.NewClient(&redisCli.Options{
 		Addr:     redisAddr,
+		Password: password,
 		Protocol: 2,
 	})
 	config := &redis.RetrieverConfig{

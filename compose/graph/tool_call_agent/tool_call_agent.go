@@ -21,7 +21,7 @@ import (
 	"os"
 
 	clc "github.com/cloudwego/eino-ext/callbacks/cozeloop"
-	"github.com/cloudwego/eino-ext/components/model/openai"
+	"github.com/cloudwego/eino-ext/components/model/ark"
 	"github.com/cloudwego/eino/callbacks"
 	"github.com/cloudwego/eino/components/prompt"
 	"github.com/cloudwego/eino/components/tool"
@@ -36,9 +36,6 @@ import (
 
 func main() {
 
-	openAIBaseURL := os.Getenv("OPENAI_BASE_URL")
-	openAIAPIKey := os.Getenv("OPENAI_API_KEY")
-	modelName := os.Getenv("OPENAI_MODEL_NAME")
 	cozeloopApiToken := os.Getenv("COZELOOP_API_TOKEN")
 	cozeloopWorkspaceID := os.Getenv("COZELOOP_WORKSPACE_ID") // use cozeloop trace, from https://loop.coze.cn/open/docs/cozeloop/go-sdk#4a8c980e
 
@@ -68,10 +65,9 @@ func main() {
 	)
 
 	// 2. create an instance of ChatModel as 2nd Graph Node
-	chatModel, err := openai.NewChatModel(ctx, &openai.ChatModelConfig{
-		BaseURL:     openAIBaseURL,
-		APIKey:      openAIAPIKey,
-		Model:       modelName,
+	chatModel, err := ark.NewChatModel(ctx, &ark.ChatModelConfig{
+		APIKey:      "8d60f291-83df-42fd-9e45-ff4128284a3c",
+		Model:       "doubao-1-5-pro-32k-250115",
 		Temperature: gptr.Of(float32(0.7)),
 	})
 	if err != nil {

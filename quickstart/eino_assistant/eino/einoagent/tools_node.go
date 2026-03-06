@@ -19,6 +19,7 @@ package einoagent
 import (
 	"context"
 
+	"github.com/cloudwego/eino-examples/quickstart/eino_assistant/pkg/tool/biztool"
 	"github.com/cloudwego/eino-examples/quickstart/eino_assistant/pkg/tool/einotool"
 	"github.com/cloudwego/eino-examples/quickstart/eino_assistant/pkg/tool/gitclone"
 	"github.com/cloudwego/eino-examples/quickstart/eino_assistant/pkg/tool/open"
@@ -53,12 +54,18 @@ func GetTools(ctx context.Context) ([]tool.BaseTool, error) {
 		return nil, err
 	}
 
+	toolBiz, err := NewBizAssistantTool(ctx)
+	if err != nil {
+		return nil, err
+	}
+
 	return []tool.BaseTool{
 		einoAssistantTool,
 		toolTask,
 		toolOpen,
 		toolGitClone,
 		toolDDGSearch,
+		toolBiz,
 	}, nil
 }
 
@@ -96,3 +103,11 @@ func NewEinoAssistantTool(ctx context.Context) (tn tool.BaseTool, err error) {
 func NewTaskTool(ctx context.Context) (tn tool.BaseTool, err error) {
 	return task.NewTaskTool(ctx, nil)
 }
+
+func NewBizAssistantTool(ctx context.Context) (tn tool.BaseTool, err error) {
+	return biztool.NewBizAssistantTool(ctx, nil)
+}
+
+// func NewSkillTool(ctx context.Context) (tn tool.BaseTool, err error) {
+// 	return skill.NewSkillTool(ctx)
+// }

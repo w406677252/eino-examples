@@ -51,7 +51,7 @@ func main() {
 	// 获取端口
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "8080"
+		port = "8181"
 	}
 
 	// 创建 Hertz 服务器

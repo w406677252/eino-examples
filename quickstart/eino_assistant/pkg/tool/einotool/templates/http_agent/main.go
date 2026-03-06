@@ -38,8 +38,8 @@ import (
 )
 
 var (
-	modelName = flag.String("model", "", "The model to use, eg. ep-xxxx")
-	apiKey    = flag.String("apikey", "", "The apikey of the model, eg. xxx")
+	modelName = flag.String("model", "Doubao-pro-4k", "The model to use, eg. ep-xxxx")
+	apiKey    = flag.String("apikey", "8d60f291-83df-42fd-9e45-ff4128284a3c", "The apikey of the model, eg. xxx")
 	prompt    = flag.String("prompt", "you are a helpful assistant", "The system prompt to use")
 )
 

@@ -1,6 +1,7 @@
 ## 说明
 
 ### 文档地址
+
 [eino 实践教程](https://www.cloudwego.io/zh/docs/eino/overview/bytedance_eino_practice/)
 
 ### docker 启动 redis 作为向量数据库
@@ -18,19 +19,20 @@ docker-compose up -d
 
 所需的大模型和 API Key.
 豆包大模型地址: https://console.volcengine.com/ark/region:ark+cn-beijing/model
+
 > ChatModel 推荐: [Doubao-pro-4k (functioncall)](https://console.volcengine.com/ark/region:ark+cn-beijing/model/detail?Id=doubao-pro-4k)
 > EmbeddingModel 推荐: [Doubao-embedding-large](https://console.volcengine.com/ark/region:ark+cn-beijing/model/detail?Id=doubao-embedding-large)
 > 进入页面后点击 `推理` 按钮，即可创建按量计费的模型接入点，对应的 `ep-xxx` 就是所需的 model 名称
 
 ```bash
-export ARK_API_KEY=xxx
-export ARK_CHAT_MODEL=xxx
-export ARK_EMBEDDING_MODEL=xxx
+export ARK_API_KEY=
+export ARK_CHAT_MODEL=Doubao-pro-4k
+export ARK_EMBEDDING_MODEL=Doubao-embedding-large
 ```
-
 #### 可观测
 
 可观测能力的自动集成，仅需配置下方环境变量，即可访问APMPlus查看观测数据: https://console.volcengine.com/apmplus-server
+
 ```bash
 export APMPLUS_APP_KEY=xxx
 export APMPLUS_REGION=xxx # 选填
@@ -46,6 +48,7 @@ go run cmd/einoagent/main.go
 ```
 
 #### 容器方式
+
 ```bash
 docker build --platform=linux/amd64 . -t eino-assistant:latest
 docker run -p 8080:8080 -e ARK_API_KEY=xxx -e ARK_CHAT_MODEL=xxx -e ARK_EMBEDDING_MODEL=xxx -e APMPLUS_APP_KEY=xxx eino-assistant:latest
@@ -62,3 +65,4 @@ docker run -p 8080:8080 -e ARK_API_KEY=xxx -e ARK_CHAT_MODEL=xxx -e ARK_EMBEDDIN
 cd cmd/knowledgeindexing
 go run main.go
 ```
+

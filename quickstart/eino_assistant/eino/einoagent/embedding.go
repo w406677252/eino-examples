@@ -30,6 +30,10 @@ func newEmbedding(ctx context.Context) (eb embedding.Embedder, err error) {
 		Model:  os.Getenv("ARK_EMBEDDING_MODEL"),
 		APIKey: os.Getenv("ARK_API_KEY"),
 	}
+
+	apiType := ark.APITypeMultiModal
+	config.APIType = &apiType
+
 	eb, err = ark.NewEmbedder(ctx, config)
 	if err != nil {
 		return nil, err

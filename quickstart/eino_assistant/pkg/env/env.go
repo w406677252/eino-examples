@@ -24,9 +24,22 @@ import (
 )
 
 func init() {
+	// 尝试加载 .env 文件，先加载当前目录，如果失败则尝试上级目录
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatalf("❌ [ERROR] Error loading .env file: %v", err)
+		// 如果当前目录没有 .env 文件，尝试从上级目录加载
+		// 这是因为程序可能在子目录中运行（如 cmd/knowledgeindexing）
+		err = godotenv.Load("../.env")
+		if err != nil {
+			err = godotenv.Load("../../.env")
+			if err != nil {
+				err = godotenv.Load("../../../.env")
+				if err != nil {
+					log.Printf("⚠️  [WARNING] .env file not found, using environment variables only")
+					return // 不报错，允许使用环境变量
+				}
+			}
+		}
 	}
 
 }

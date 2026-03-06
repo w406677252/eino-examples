@@ -29,6 +29,7 @@ import (
 	"github.com/cloudwego/eino/callbacks"
 	"github.com/coze-dev/cozeloop-go"
 
+	"github.com/cloudwego/eino-ext/components/embedding/ark"
 	"github.com/cloudwego/eino/components/document"
 	"github.com/cloudwego/eino/components/embedding"
 	"github.com/redis/go-redis/v9"
@@ -60,7 +61,38 @@ func main() {
 	}
 	callbacks.AppendGlobalHandlers(handlers...)
 
-	err := indexMarkdownFiles(ctx, "./eino-docs")
+	config := &ark.EmbeddingConfig{
+		Model:  os.Getenv("ARK_EMBEDDING_MODEL"),
+		APIKey: os.Getenv("ARK_API_KEY"),
+	}
+
+	apiType := ark.APITypeMultiModal
+	config.APIType = &apiType
+
+	eb, err := ark.NewEmbedder(ctx, config)
+	if err != nil {
+		panic(err)
+	}
+
+	RedisPrefix := "eino:doc:"
+	IndexName := "vector_index"
+	err = initVectorIndex(ctx, &RedisVectorStoreConfig{
+		Dimension:      2048,
+		RedisAddr:      os.Getenv("REDIS_ADDR"),
+		RedisKeyPrefix: RedisPrefix,
+		IndexName:      IndexName,
+		Embedding:      eb, // embedding is generated in the graph, so it's not needed here
+	})
+	if err != nil {
+		panic(err)
+	}
+
+	err = indexMarkdownFiles(ctx, "D:/projects/eino-examples/quickstart/eino_assistant/cmd/knowledgeindexing/eino-docs")
+	if err != nil {
+		panic(err)
+	}
+
+	err = indexMarkdownFiles(ctx, "D:/projects/eino-examples/quickstart/eino_assistant/cmd/knowledgeindexing/defense-docs")
 	if err != nil {
 		panic(err)
 	}
@@ -137,11 +169,11 @@ func initVectorIndex(ctx context.Context, config *RedisVectorStoreConfig) (err e
 
 	indexName := fmt.Sprintf("%s%s", config.RedisKeyPrefix, config.IndexName)
 
-	// 检查是否存在索引
+	//检查是否存在索引
 	exists, err := client.Do(ctx, "FT.INFO", indexName).Result()
 	if err != nil {
-		if !strings.Contains(err.Error(), "Unknown index name") {
-			return fmt.Errorf("failed to check if index exists: %w", err)
+		if !strings.Contains(err.Error(), "no such index") {
+			return fmt.Errorf("failed to check if index exists: %w", err.Error())
 		}
 		err = nil
 	} else if exists != nil {
